@@ -149,6 +149,7 @@ function Badger(from_qunit) {
     self.tabData.initialize().catch(console.error);
 
     // async load known CNAME domain aliases (but don't wait on them)
+    // TODO race condition: cnameCloakedDomains may not be ready in time for DNR rule creation
     self.initializeCnames().catch(console.error);
 
     // seed data loading depends on the yellowlist
@@ -224,9 +225,26 @@ Badger.prototype = {
   tabData: new TabData(),
 
   /**
-   * Mapping of known CNAME domain aliases
+   * Mapping of known CNAME aliases
+   *
+   * {
+   *   <CNAME alias FQDN>: cloaked third-party FQDN,
+   *   ...
+   * }
    */
   cnameDomains: {},
+  /**
+   * Mapping of third-party FQDNs to known CNAME aliases
+   *
+   * {
+   *   <third-party FQDN>: [
+   *     CNAME alias FQDN,
+   *     ...
+   *   ],
+   *   ...
+   * }
+   */
+  cnameCloakedDomains: {},
 
   // Methods
 
@@ -764,6 +782,7 @@ Badger.prototype = {
             }
           }
         }
+        badger.cnameCloakedDomains = data;
         log("Initialized CNAMEs");
       });
   },
