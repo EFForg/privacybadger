@@ -16,6 +16,7 @@
  */
 
 import { extractHostFromURL, getBaseDomain } from "../lib/basedomain.js";
+import { Trie } from "../lib/trie.js";
 import { subscribeToActionMapUpdates } from "../lib/dnr/subscribers.js";
 import { getDntScriptExcludeMatches } from "../lib/scripting/utils.js";
 import dnrUtils from "../lib/dnr/utils.js";
@@ -247,6 +248,10 @@ Badger.prototype = {
    * }
    */
   cnameCloakedDomains: {},
+  /**
+   * Trie for looking up subdomains for a given tracker domain
+   */
+  cnameTrackersTrie: new Trie(),
 
   // Methods
 
@@ -768,7 +773,8 @@ Badger.prototype = {
 
   /**
    * Fetches known tracker CNAME alias data,
-   * then populates cnameDomains.
+   * then populates cnameDomains (used by webRequest)
+   * and cnameCloakedDomains/cnameTrackersTrie (used by DNR).
    *
    * @returns {Promise}
    */
@@ -779,6 +785,7 @@ Badger.prototype = {
       .then(data => {
         for (let tracker of Object.keys(data)) {
           if (data[tracker].length) {
+            badger.cnameTrackersTrie.insert(tracker);
             for (let cname of data[tracker]) {
               badger.cnameDomains[cname] = tracker;
             }
