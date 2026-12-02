@@ -131,8 +131,10 @@ function loadI18nStrings() {
       prop = ("innerHTML" in el ? "innerHTML" : "textContent");
 
     // get chrome.i18n placeholders, if any
-    let placeholders = el.dataset.i18n_contents_placeholders;
-    placeholders = (placeholders ? placeholders.split("@@") : []);
+    let placeholders = [];
+    if (el.dataset.i18n_contents_placeholders) {
+      placeholders = el.dataset.i18n_contents_placeholders.split("@@");
+    }
 
     // placeholders could themselves be i18n locale strings
     placeholders = placeholders.map(ph => {
@@ -158,8 +160,7 @@ function loadI18nStrings() {
   // get all the elements that contain one or more of these attributes
   els = document.querySelectorAll(
     // for example: "[placeholder^='i18n_'], [title^='i18n_']"
-    "[" + ATTRS.join("^='i18n_'], [") + "^='i18n_']"
-  );
+    "[" + ATTRS.join("^='i18n_'], [") + "^='i18n_']");
 
   // for each element
   for (let el of els) {
@@ -171,7 +172,9 @@ function loadI18nStrings() {
       // attribute exists
       if (key) {
         // remove the i18n_ prefix
-        key = key.startsWith("i18n_") && key.slice(5);
+        if (key.startsWith("i18n_")) {
+          key = key.slice(5);
+        }
       }
 
       if (!key) {
@@ -180,8 +183,10 @@ function loadI18nStrings() {
 
       // get chrome.i18n placeholders, if any
       // TODO multiple attributes are not supported
-      let placeholders = el.dataset.i18n_attribute_placeholders;
-      placeholders = (placeholders ? placeholders.split("@@") : []);
+      let placeholders = [];
+      if (el.dataset.i18n_attribute_placeholders) {
+        placeholders = el.dataset.i18n_attribute_placeholders.split("@@");
+      }
 
       // update the attribute with the result of a translation lookup by KEY
       el.setAttribute(attr_type, chrome.i18n.getMessage(key, placeholders));
