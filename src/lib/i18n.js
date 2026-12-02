@@ -169,19 +169,15 @@ function loadI18nStrings() {
       // get the translation message key
       let key = el.getAttribute(attr_type);
 
-      // attribute exists
-      if (key) {
-        // remove the i18n_ prefix
-        if (key.startsWith("i18n_")) {
-          key = key.slice(5);
-        }
-      }
-
-      if (!key) {
+      // if attribute exists and starts with expected prefix then
+      if (!key || !key.startsWith("i18n_")) {
         continue;
       }
 
-      // get chrome.i18n placeholders, if any
+      // remove the i18n_ prefix
+      key = key.slice(5);
+
+      // and get chrome.i18n placeholders, if any
       // TODO multiple attributes are not supported
       let placeholders = [];
       if (el.dataset.i18n_attribute_placeholders) {
