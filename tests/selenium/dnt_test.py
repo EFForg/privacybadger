@@ -155,7 +155,7 @@ return (typeof navigator.globalPrivacyControl == 'undefined' ||
             "recording_nontracking_domains.html"
         )
         TRACKING_DOMAIN = "dnt-request-cookies-test.trackersimulator.org"
-        NON_TRACKING_DOMAIN = "www.eff.org"
+        NON_TRACKING_DOMAIN = "privacybadger-tests.eff.org"
 
         # clear pre-trained/seed tracker data
         self.clear_tracker_data()
