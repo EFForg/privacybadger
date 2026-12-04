@@ -589,12 +589,25 @@ Badger.prototype = {
     log(`Finished saving action ${userAction} for ${domain}`);
   },
 
+  /**
+   * Fetches known tracker CNAME alias data,
+   * then populates cnameDomains.
+   *
+   * @returns {Promise}
+   */
   initializeCnames: function () {
     let url = chrome.runtime.getURL(constants.CNAME_DOMAINS_LOCAL_PATH);
     return fetch(url)
       .then(response => response.json())
       .then(data => {
-        badger.cnameDomains = data;
+        for (let tracker of Object.keys(data)) {
+          if (data[tracker].length) {
+            for (let cname of data[tracker]) {
+              badger.cnameDomains[cname] = tracker;
+            }
+          }
+        }
+        log("Initialized CNAMEs");
       });
   },
 
