@@ -185,7 +185,7 @@ class Shim:
         for i in range(5):
             try:
                 driver = webdriver.Chrome(options=opts)
-                driver.webextension.install(self.extension_path)
+                driver.install_web_extension(self.extension_path)
             except WebDriverException as ex:
                 if i == 0: print("")
                 print(f"ChromeDriver initialization failed: {ex}")
@@ -214,7 +214,7 @@ class Shim:
         for i in range(5):
             try:
                 driver = webdriver.Edge(options=opts)
-                driver.webextension.install(self.extension_path)
+                driver.install_web_extension(self.extension_path)
             except WebDriverException as ex:
                 if i == 0: print("")
                 print(f"EdgeDriver initialization failed ({i+1}/5): {ex}", end='')
@@ -265,7 +265,7 @@ class Shim:
                                          # https://bugzilla.mozilla.org/show_bug.cgi?id=2048451
                                          service_args=['--allow-system-access'])
                 driver = webdriver.Firefox(options=opts, service=service)
-                driver.webextension.install(self.extension_path)
+                driver.install_web_extension(self.extension_path)
             except (WebDriverException, WebSocketConnectionClosedException) as ex:
                 if i == 0: print("")
                 print(f"Firefox WebDriver initialization failed ({i+1}/5): {ex}", end='')
