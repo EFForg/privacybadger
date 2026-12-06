@@ -4,7 +4,7 @@ Welcome and thank you for your interest in contributing to Privacy Badger!
 
 When interacting with us, please remember to follow [EFF's Public Projects Code of Conduct](https://www.eff.org/pages/eppcode).
 
-* To let us know of any problems, questions or concerns, [open an issue](https://github.com/EFForg/privacybadger/issues/new), or [email us](mailto:extension-devs@eff.org)
+* To let us know of any problems, questions, or concerns, [open an issue](https://github.com/EFForg/privacybadger/issues/new), or [email us](mailto:extension-devs@eff.org)
 * To report a security vulnerability, visit [SECURITY.md](/.github/SECURITY.md)
 * To help translate Privacy Badger:
 	- Visit our [guide to translating the Privacy Badger extension](/doc/Translation.md)
