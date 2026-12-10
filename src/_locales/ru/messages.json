@@ -60,7 +60,7 @@
         "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
     },
     "popup_sweatshirt_promo": {
-        "message": "Выразите вашу поддержку с помощью новой толстовки Privacy Badger",
+        "message": "Поддержите нас приобретением толстовки Privacy Badger!",
         "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
     },
     "popup_effector_signup": {

@@ -60,7 +60,7 @@
         "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
     },
     "popup_sweatshirt_promo": {
-        "message": "أظهر/ي دعمك بقميص \"بادجر الخصوصية\" الجديد!",
+        "message": "أظهر/ي دعمك بقميص \"بادجر الخصوصية\"!",
         "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
     },
     "popup_effector_signup": {

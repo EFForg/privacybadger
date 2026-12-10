@@ -60,7 +60,7 @@
         "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
     },
     "popup_sweatshirt_promo": {
-        "message": "Montrez votre soutien avec un nouveau chandail en coton molletonné Privacy Badger.",
+        "message": "Montrez votre soutien avec un chandail en coton molletonné Privacy Badger.",
         "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
     },
     "popup_effector_signup": {
