@@ -1,4 +1,5 @@
 import { extractHostFromURL, getBaseDomain } from "../../lib/basedomain.js";
+import { convertHostsToMatchPatterns } from "../../lib/scripting/utils.js";
 
 import { default as surrogatedb } from "../../data/surrogates.js";
 import surrogates from "../../js/surrogates.js";
@@ -7,6 +8,14 @@ import utils from "../../js/utils.js";
 let getSurrogateUri = surrogates.getSurrogateUri;
 
 QUnit.module("Utils", function (/*hooks*/) {
+
+  QUnit.test("convertHostsToMatchPatterns()", (assert) => {
+    assert.deepEqual(convertHostsToMatchPatterns([""]), []);
+    assert.deepEqual(
+      convertHostsToMatchPatterns(["example.com", "", "*", "*.", "*.example.org"]),
+      ["*://*.example.com/*", "*://*.example.org/*"]
+    );
+  });
 
   QUnit.test("explodeSubdomains()", (assert) => {
     let TESTS = [
