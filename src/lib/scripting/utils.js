@@ -27,14 +27,14 @@ import utils from "../../js/utils.js";
  * @returns {Array<String>}
  */
 function convertHostsToMatchPatterns(hosts) {
-  return hosts.map(site => {
+  return hosts.flatMap(site => {
     if (site.startsWith("*")) {
       site = site.slice(1);
       if (site.startsWith(".")) {
         site = site.slice(1);
       }
     }
-    return `*://*.${site}/*`;
+    return site ? `*://*.${site}/*` : [];
   });
 }
 
