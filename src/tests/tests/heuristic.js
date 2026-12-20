@@ -159,3 +159,50 @@ QUnit.test("Cloudflare cookies should get ignored", (assert) => {
       "Cloudflare cookie test #" + i);
   }
 });
+
+QUnit.module("Pixel identifiers", {
+  afterEach: () => {
+    for (let name of ['tracking_map', 'snitch_map', 'action_map']) {
+      badger.storage.getStore(name).deleteItem("tracker-example.net");
+    }
+    badger.storage.getStore('action_map').deleteItem("pixel.tracker-example.net");
+  },
+});
+
+QUnit.test("Pixel identifier detection", (assert) => {
+  let check = url => badger.heuristicBlocking.pixelIdentifierAccounting(
+    "https://example.com/page.html", "example.com", new URL(url),
+    "pixel.tracker-example.net", "tracker-example.net");
+
+  // shapes from real email pixels, with made-up values
+  const PIXELS = [
+    "on.jsp?ca=3b1f6a52-9c4e-4d7a-8e21-5f0a7c9d3b64&a=1234567890123",
+    "o/5c8e2a91d7f04b63a1e9c0d2b4f68a37/9b1d3f5a7c2e4068b1d3f5a7c9e0b2d4?cache_buster=1734650000",
+    "CI0/0100018f3a7b2c61-4d9e0a5b8c3f7216-a1b2c3d4e5f60789-000000",
+    "q/Hq7Tn2KpVx9Lw4Rz8Bc3Yd~~/AAQmZk~/Wv5Ju1Nh6Gs0Pe7Xa4Fo2Ti9Cb3Dl8Mr1Kq5Zy7Ug",
+  ];
+  for (let pixel of PIXELS) {
+    assert.ok(check("https://pixel.tracker-example.net/" + pixel), pixel);
+  }
+  assert.ok(
+    badger.storage.getStore('tracking_map').getItem("tracker-example.net")["example.com"]
+      .includes("pixelidentifier"),
+    "Tracking type is recorded");
+
+  // URLs that shouldn't count
+  const BENIGN = [
+    "https://cdn.tracker-example.net/content/dam/may_dec-oh_send5_hero_om1226_540px_2x.jpg",
+    "https://cdn.tracker-example.net/acme/image/upload/w_768/a3e47wjih6jh8ilxwxcz",
+    "https://cdn.tracker-example.net/collect?v=2.354.1_prod-io&idsite=TV-7209362763-1",
+    "https://cdn.tracker-example.net/p.gif?t=1734650000&_=1734650000000&sr=1280x720x24",
+    "https://cdn.tracker-example.net/p.gif?time=2024-12-20T10:15:30Z&file=banner_300x250_v2",
+    "https://cdn.tracker-example.net/page.html?u=" + encodeURIComponent("https://example.com/page.html"),
+  ];
+  badger.storage.getStore('tracking_map').deleteItem("tracker-example.net");
+  for (let url of BENIGN) {
+    assert.notOk(check(url), url);
+  }
+  assert.notOk(
+    badger.storage.getStore('tracking_map').hasItem("tracker-example.net"),
+    "Nothing recorded");
+});

@@ -238,7 +238,7 @@ BadgerPen.prototype = {
     // {
     //   <tracker_base>: {
     //     <site_base>: [
-    //       <tracking_type>, // "beacon", "canvas", or "pixelcookieshare"
+    //       <tracking_type>, // "beacon", "canvas", "pixelcookieshare", or "pixelidentifier"
     //       ...
     //     ],
     //     ...

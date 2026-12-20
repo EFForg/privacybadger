@@ -192,18 +192,17 @@ HeuristicBlocker.prototype = {
   },
 
   /**
-   * Calls the pixel cookie sharing checking function
-   * iff the request is for an image in the top-level frame,
-   * and the request URL has querystring parameters.
+   * Calls the pixel tracking checking functions
+   * iff the request is for an image in the top-level frame.
    *
    * @param {chrome.webRequest.WebRequestDetails} details onResponseStarted details object
    */
-  checkForPixelCookieSharing: function (details) {
+  checkForPixelTracking: function (details) {
     if (!badger.isLearningEnabled(details.tabId)) {
       return;
     }
 
-    if (details.type != 'image' || details.frameId !== 0 || details.url.indexOf('?') == -1) {
+    if (details.type != 'image' || details.frameId !== 0) {
       return;
     }
 
@@ -244,6 +243,16 @@ HeuristicBlocker.prototype = {
       return;
     }
 
+    let url = new URL(details.url);
+
+    // webRequest listeners can't read image dimensions,
+    // so look for identifiers in the URL instead
+    self.pixelIdentifierAccounting(tab_url, tab_base, url, request_host, request_base);
+
+    if (!url.search) {
+      return;
+    }
+
     // get all non-HttpOnly cookies for the top-level frame
     // and pass those to the pixel cookie-share accounting function
     let config = {
@@ -258,11 +267,69 @@ HeuristicBlocker.prototype = {
         return;
       }
 
-      // TODO refactor with new URI() above?
-      let searchParams = (new URL(details.url)).searchParams;
-
-      self.pixelCookieShareAccounting(tab_url, tab_base, searchParams, request_host, request_base, cookies);
+      self.pixelCookieShareAccounting(tab_url, tab_base, url.searchParams, request_host, request_base, cookies);
     });
+  },
+
+  /**
+   * Checks for tracking pixels, which are third-party image requests with
+   * a high-entropy identifier in the querystring or path.
+   * Unlike pixel cookie sharing, the identifier doesn't need to come from a cookie.
+   *
+   * @returns {Boolean} whether tracking was recorded
+   */
+  pixelIdentifierAccounting: function (tab_url, tab_base, url, request_host, request_base) {
+    const TRACKER_ENTROPY_THRESHOLD = 50,
+      MIN_TOKEN_LEN = 16,
+      UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,
+      // epoch timestamps in seconds, milliseconds and microseconds
+      EPOCH_REGEX = /^1[5-9]\d{8}(\d{3}|\d{6})?$/;
+
+    // Path IDs follow a short route prefix, like "/o/<id>". Longer paths
+    // are likely object keys, and percent-encoded segments nested URLs.
+    let segments = url.pathname.split('/').filter(Boolean);
+    if (segments.length < 2 || segments[0].length > 3) {
+      segments = [];
+    }
+    let candidates = [
+      ...url.searchParams.values(),
+      ...segments.filter(s => !s.includes('%')),
+    ];
+
+    for (let value of candidates) {
+      // ignore values derived from the first-party URL
+      // or the user agent, since third parties see those anyway
+      if (!value || tab_url.indexOf(value) != -1 || navigator.userAgent.indexOf(value) != -1) {
+        continue;
+      }
+
+      // Require a long run of letters and digits. This excludes dates,
+      // versions, dimensions and words joined by separators.
+      // UUIDs are the exception.
+      let token = value;
+      if (!UUID_REGEX.test(value)) {
+        token = (value.match(/[A-Za-z0-9]+/g) || []).reduce(
+          (a, b) => b.length > a.length ? b : a, "");
+        if (token.length < MIN_TOKEN_LEN) {
+          continue;
+        }
+      }
+
+      // identifiers contain digits, and aren't timestamps
+      if (!/\d/.test(token) || EPOCH_REGEX.test(token)) {
+        continue;
+      }
+
+      if (utils.estimateMaxEntropy(token) > TRACKER_ENTROPY_THRESHOLD) {
+        log("Found pixel identifier from", tab_base, "to", request_host, ":", value);
+        this._recordPrevalence(request_host, request_base, tab_base);
+        badger.storage.recordTrackingDetails(
+          request_base, tab_base, 'pixelidentifier');
+        return true;
+      }
+    }
+
+    return false;
   },
 
   /**
@@ -818,8 +885,8 @@ function startListeners() {
       badger.heuristicBlocking.checkForTrackingCookies(details);
     }
 
-    // check for pixel cookie sharing if the response appears to be for an image pixel
-    badger.heuristicBlocking.checkForPixelCookieSharing(details);
+    // check for pixel tracking if the response appears to be for an image pixel
+    badger.heuristicBlocking.checkForPixelTracking(details);
 
   }, {urls: ["http://*/*", "https://*/*"]}, extraInfoSpec);
 }

@@ -40,11 +40,15 @@ Privacy Badger:
    strings (pixel cookie sharing).
 
    2d. Observes on which first party origins a given third party
+   loads images with high-entropy identifiers in the URL (tracking pixels).
+
+   2e. Observes on which first party origins a given third party
    uses the [Beacon API].
 
 3. If a third party origin receives a cookie, a supercookie, an image pixel
-   containing first party cookie data, uses the Beacon API, or makes
-   JavaScript fingerprinting API calls on three or more first party origins,
+   containing first party cookie data or another high-entropy identifier,
+   uses the Beacon API, or makes JavaScript fingerprinting API calls
+   on three or more first party origins,
    this is deemed to be "cross site tracking".
 4. Typically, cross site trackers are blocked completely; Privacy Badger
    prevents the browser from communicating with them. The exception is if the
@@ -156,7 +160,7 @@ For example:
     }
 }
 ```
-`tracking_map` does not contain every tracker in `snitch_map` because for now it only stores "canvas" (fingerprinting), "pixelcookieshare" and "beacon" tracking types.
+`tracking_map` does not contain every tracker in `snitch_map` because for now it only stores "canvas" (fingerprinting), "pixelcookieshare", "pixelidentifier" and "beacon" tracking types.
 
 Finally, `fp_scripts` maps fingerprinter script paths to full-qualified domain names. We use it to [block known CDN-hosted fingerprinters](https://github.com/EFForg/privacybadger/pull/2891).
 
