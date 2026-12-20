@@ -1,0 +1,951 @@
+{
+    "name": {
+        "message": "Privacy Badger",
+        "description": "The name of this extension."
+    },
+    "description": {
+        "message": "কোম্পানিগুলোকে অনলাইনে আপনার ওপর নজরদারি থেকে থামান। সদস্য-সমর্থিত ডিজিটাল অধিকার অলাভজনক সংস্থা EFF-এর তৈরি।",
+        "description": "Extension description used by browsers and extension store websites. LIMITED TO 132 CHARACTERS."
+    },
+    "canvas_fingerprinting": {
+        "message": "canvas fingerprinting",
+        "description": "Canvas fingerprinting is the tracking method described in https://en.wikipedia.org/wiki/Canvas_fingerprinting"
+    },
+    "popup_help_button": {
+        "message": "সাহায্য",
+        "description": "Tooltip shown over the question mark button in the upper right corner of the popup."
+    },
+    "popup_share_button": {
+        "message": "শেয়ার করুন",
+        "description": "Tooltip shown over the share button in the upper right corner of the popup."
+    },
+    "popup_options_button": {
+        "message": "বিকল্প",
+        "description": ""
+    },
+    "popup_special_page_header": {
+        "message": "এই পেজে করার কিছু নেই",
+        "description": "Heading for popup_special_page_paragraph"
+    },
+    "popup_special_page_paragraph": {
+        "message": "এই ধরনের বিশেষ পেজে Privacy Badger কাজ করে না। অন্য কোথাও ব্রাউজ করে দেখুন।",
+        "description": "Shown in the popup for special browser pages such as the New Tab page and 'about:' pages."
+    },
+    "popup_first_run_header": {
+        "message": "পপআপটি খোলার জন্য দারুণ কাজ করেছেন!",
+        "description": "Heading in the popup when opened from the intro page."
+    },
+    "popup_disabled_site_header": {
+        "message": "এই সাইটে Privacy Badger বন্ধ আছে",
+        "description": "Shown in the popup on disabled sites."
+    },
+    "popup_disable_for_site": {
+        "message": "এই সাইটের জন্য বন্ধ করুন",
+        "description": "Button in the popup."
+    },
+    "popup_enable_for_site": {
+        "message": "এই সাইটের জন্য চালু করুন",
+        "description": "Button in the popup, visible if Privacy Badger is disabled on the current site."
+    },
+    "report_broken_site": {
+        "message": "ভাঙা সাইটের রিপোর্ট করুন",
+        "description": "Button in the popup and title of the error reporting form overlay."
+    },
+    "popup_donate_to_eff": {
+        "message": "EFF-কে দান করুন—ডিজিটাল গোপনীয়তা রক্ষাকারী একটি অলাভজনক সংস্থা",
+        "description": "A link in the popup footer."
+    },
+    "popup_review_pb": {
+        "message": "Privacy Badger ভালো লাগছে? একটি রিভিউ দিন!",
+        "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
+    },
+    "popup_sweatshirt_promo": {
+        "message": "Privacy Badger সোয়েটশার্ট দিয়ে আপনার সমর্থন দেখান!",
+        "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
+    },
+    "popup_effector_signup": {
+        "message": "EFF থেকে সর্বশেষ গোপনীয়তার খবর পান",
+        "description": "A link in the popup footer shown sometimes instead of 'Donate to EFF'."
+    },
+    "version": {
+        "message": "সংস্করণ $VERSION_STRING$",
+        "description": "Version text in the popup footer. For example, \"version 2018.8.1\".",
+        "placeholders": {
+            "version_string": {
+                "content": "$1",
+                "example": "2018.8.1"
+            }
+        }
+    },
+    "popup_instructions": {
+        "message": "$COUNT$টি সম্ভাব্য $LINK_START$ট্র্যাকার$LINK_END$ আটকানো হয়েছে",
+        "description": "Popup message shown when at least one tracker was blocked.",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "15"
+            },
+            "link_start": {
+                "content": "$2",
+                "example": "<a href='https://privacybadger.org/#What-is-a-third-party-tracker'>"
+            },
+            "link_end": {
+                "content": "</a>"
+            }
+        }
+    },
+    "popup_instructions_no_trackers": {
+        "message": "কোনো $LINK_START$ট্র্যাকার$LINK_END$ আটকানো হয়নি",
+        "description": "Text shown in the popup when there are no trackers on the page.",
+        "placeholders": {
+            "link_start": {
+                "content": "$1",
+                "example": "<a href='https://privacybadger.org/#What-is-a-third-party-tracker'>"
+            },
+            "link_end": {
+                "content": "</a>"
+            }
+        }
+    },
+    "popup_blocked": {
+        "message": "এই পেজে কোনো তৃতীয় পক্ষের রিসোর্স নেই। গোপনীয়তার জন্য হুররে!",
+        "description": "Text shown in the popup when showing non-tracking domains is enabled, and there are no third-party domains on the page."
+    },
+    "tooltip_block": {
+        "message": "ডোমেইন আটকাতে স্লাইডারটি বামে সরান",
+        "description": "Domain slider list header tooltip."
+    },
+    "tooltip_cookieblock": {
+        "message": "কুকি আটকাতে স্লাইডারটি মাঝখানে রাখুন",
+        "description": "Domain slider list header tooltip."
+    },
+    "tooltip_allow": {
+        "message": "ডোমেইন অনুমোদন করতে স্লাইডারটি ডানে সরান",
+        "description": "Domain slider list header tooltip."
+    },
+    "badger_status_block": {
+        "message": "$DOMAIN$ আটকানো হয়েছে",
+        "description": "Tooltip shown over a domain name with a red slider in the domain slider list. This is a status (\"example.com was blocked\"), not an action (\"click here to block example.com\").",
+        "placeholders": {
+            "domain": {
+                "content": "$1",
+                "example": "example.com"
+            }
+        }
+    },
+    "badger_status_cookieblock": {
+        "message": "$DOMAIN$ থেকে কুকি আটকানো হয়েছে",
+        "description": "Tooltip shown over a domain name with a yellow slider in the domain slider list.",
+        "placeholders": {
+            "domain": {
+                "content": "$1",
+                "example": "example.com"
+            }
+        }
+    },
+    "badger_status_blocked_scripts": {
+        "message": "$DOMAIN$ থেকে কুকি ও fingerprinting স্ক্রিপ্ট আটকানো হয়েছে",
+        "description": "Tooltip for cookie-blocked domains that tried to load one or more fingerprinting scripts.",
+        "placeholders": {
+            "domain": {
+                "content": "$1",
+                "example": "example.com"
+            }
+        }
+    },
+    "badger_status_allow": {
+        "message": "$DOMAIN$ অনুমোদিত",
+        "description": "Tooltip shown over a tracking but still allowed (green slider) domain name in the domain slider list.",
+        "placeholders": {
+            "domain": {
+                "content": "$1",
+                "example": "example.com"
+            }
+        }
+    },
+    "badger_status_noaction": {
+        "message": "$DOMAIN$-এর জন্য কোনো ট্র্যাকিং নেই",
+        "description": "Tooltip shown over a non-tracking domain name with a green slider in the domain slider list.",
+        "placeholders": {
+            "domain": {
+                "content": "$1",
+                "example": "example.com"
+            }
+        }
+    },
+    "dnt_tooltip": {
+        "message": "এই ডোমেইন আপনাকে ট্র্যাক না করার প্রতিশ্রুতি দেয়",
+        "description": "Tooltip shown over an EFF's DNT policy-compliant domain name in the list of domains in the popup or under the Tracking Domains tab on the options page."
+    },
+    "domain_slider_label": {
+        "message": "$DOMAIN$-এর সেটিংস",
+        "description": "Screenreader-accessible label for domain sliders",
+        "placeholders": {
+            "domain": {
+                "content": "$1",
+                "example": "example.com"
+            }
+        }
+    },
+    "domain_slider_block_tooltip": {
+        "message": "সম্পূর্ণ আটকান",
+        "description": "Tooltip shown over the leftmost part of a domain slider. This is an action (\"click here to ...\"), not a status."
+    },
+    "domain_slider_cookieblock_tooltip": {
+        "message": "কুকি আটকান",
+        "description": "Tooltip shown over the center part of a domain slider."
+    },
+    "domain_slider_allow_tooltip": {
+        "message": "অনুমোদন করুন",
+        "description": "Tooltip shown over the rightmost part of a domain slider."
+    },
+    "breakage_warning_tooltip": {
+        "message": "এই ডোমেইন আটকালে ওয়েবসাইট ভেঙে যেতে পারে বলে জানা আছে",
+        "description": "Tooltip for a warning icon that appears when move a domain slider to 'red' (block) for a domain that was automatically set to 'yellow' (block cookies)."
+    },
+    "google_signin_tooltip": {
+        "message": "Google অ্যাকাউন্ট দিয়ে ওয়েবসাইটে লগ ইন করতে এই স্লাইডারটি ডানে সরিয়ে পেজটি রিলোড করুন",
+        "description": "Tooltip for a notification icon that appears next to the slider for accounts.google.com when it is blocked by default."
+    },
+    "feed_the_badger_title": {
+        "message": "এই ডোমেইনের নিয়ন্ত্রণ Privacy Badger-কে ফিরিয়ে দিতে ক্লিক করুন",
+        "description": "Tooltip shown over an undo arrow that appears when you move a domain slider away from its automatic setting."
+    },
+    "not_yet_blocked_header": {
+        "message": "এই ডোমেইনগুলো আটকানো উচিত কিনা আপনার Badger এখনো সিদ্ধান্ত নেয়নি",
+        "description": "Popup domain slider list header text. Separates blocked domains from domains that haven't yet been seen perform tracking on enough sites."
+    },
+    "intro_not_an_adblocker_paragraph": {
+        "message": "Privacy Badger একই ট্র্যাকারকে তিনটি ভিন্ন ওয়েবসাইটে দেখলেই আটকাতে শুরু করে। তিনবার ধরা পড়লেই বাদ!",
+        "description": "Tooltip for the 'not_yet_blocked_header' message"
+    },
+    "non_tracker": {
+        "message": "নিচের ডোমেইনগুলো আপনাকে ট্র্যাক করছে বলে মনে হয় না",
+        "description": "Popup domain slider list header text. Separates domains with detected tracking from domains where no tracking has yet been detected."
+    },
+    "non_tracker_tip": {
+        "message": "বর্তমানে Privacy Badger শুধু দেখে তৃতীয় পক্ষগুলো কুকি, HTML5 local storage বা canvas fingerprinting ব্যবহার করে আপনার ব্রাউজিং ট্র্যাক করছে কিনা। এসব ডোমেইনের কিছু এমন ট্র্যাকিং পদ্ধতি ব্যবহার করতে পারে যা Privacy Badger শনাক্ত করতে পারে না।",
+        "description": "Tooltip for the 'non_tracker' message."
+    },
+    "report_input_label": {
+        "message": "সমস্যাটি সংক্ষেপে বর্ণনা করুন:",
+        "description": "Label for the text input in the 'Report broken site' overlay."
+    },
+    "error_input": {
+        "message": "কী সমস্যা হয়েছে?",
+        "description": "Placeholder text in the text input in the 'Report broken site' overlay."
+    },
+    "report_terms": {
+        "message": "এটি স্বয়ংক্রিয়ভাবে EFF-কে নিচের তথ্য পাঠাবে: আপনি বর্তমানে যে পেজে আছেন, আপনার ব্রাউজারের সংস্করণ, Privacy Badger-এর সংস্করণ এবং এই পেজের সব স্লাইডারের অবস্থা।",
+        "description": ""
+    },
+    "report_button": {
+        "message": "রিপোর্ট পাঠান",
+        "description": "Button text."
+    },
+    "report_cancel": {
+        "message": "বাতিল করুন",
+        "description": "Button text."
+    },
+    "report_close": {
+        "message": "বন্ধ করুন",
+        "description": "Link text."
+    },
+    "report_success": {
+        "message": "ধন্যবাদ! আমরা বিষয়টির গভীরে যাব।",
+        "description": "Success status message."
+    },
+    "report_fail": {
+        "message": "ওহো। কিছু একটা ভুল হয়েছে।",
+        "description": "Error status message."
+    },
+    "share_title": {
+        "message": "বন্ধুদের বলুন",
+        "description": "Title of the Share overlay in the popup; also subheader above social sharing buttons on the intro page"
+    },
+    "share_base_message": {
+        "message": "Privacy Badger (privacybadger.org) হলো শীর্ষ ডিজিটাল অধিকার অলাভজনক সংস্থা EFF-এর তৈরি একটি ফ্রি ব্রাউজার এক্সটেনশন, যা কোম্পানিগুলোকে অনলাইনে আপনার ওপর নজরদারি থেকে থামায়।",
+        "description": "The base message that is always included in the share message"
+    },
+    "share_tracker_header": {
+        "message": "Privacy Badger $DOMAIN$-এ $COUNT$টি সম্ভাব্য ট্র্যাকার আটকেছে:",
+        "description": "Header above the list of tracking domains in the share message",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "15"
+            },
+            "domain": {
+                "content": "$2",
+                "example": "example.com"
+            }
+        }
+    },
+    "copy_button_initial": {
+        "message": "ক্লিপবোর্ডে কপি করুন",
+        "description": "Initial text of the copy button on the share overlay."
+    },
+    "copy_button_copied": {
+        "message": "কপি হয়েছে",
+        "description": "On-click text of the copy button on the share overlay."
+    },
+    "popup_info_firstparty_protections": {
+        "message": "লিংক ট্র্যাকিং সুরক্ষা সক্রিয়",
+        "description": "Clickable status header text in the popup. Shown when Privacy Badger's link tracking protection is active (for example, on facebook.com)."
+    },
+    "popup_info_firstparty_description": {
+        "message": "কিছু ওয়েবসাইট আপনি ওয়েবসাইট ছাড়ার লিংকে ক্লিক করলেই $LINK_START$লিংক ট্র্যাকিং ব্যবহার করে আপনাকে অনুসরণ করে$LINK_END$। এই ওয়েবসাইটে এমন লিংক থেকে Privacy Badger ট্র্যাকিং সরিয়ে দেয়।",
+        "description": "Text revealed by clicking on the link tracking protection header in the popup",
+        "placeholders": {
+            "link_start": {
+                "content": "<a href='https://privacybadger.org/#What-about-tracking-by-the-sites-I-actively-visit%2c-like-NYTimes.com-or-Facebook.com' target='_blank'>"
+            },
+            "link_end": {
+                "content": "</a>"
+            }
+        }
+    },
+    "popup_info_youtube": {
+        "message": "বিজ্ঞাপন আটকানো হচ্ছে না? YouTube কাজ করছে না? সম্ভবত Privacy Badger-এর কারণে নয়।",
+        "description": "Message in the popup when users visit YouTube.com"
+    },
+    "extension_error_text": {
+        "message": "অনুগ্রহ করে নিচের ত্রুটি সম্পর্কে $LINK_START$আমাদের জানান$LINK_END$:",
+        "description": "Shown in the popup when there is an extension error we want to encourage the user to tell us about.",
+        "placeholders": {
+            "link_start": {
+                "content": "$1",
+                "example": "<a href='http://example.com'>"
+            },
+            "link_end": {
+                "content": "</a>"
+            }
+        }
+    },
+    "safari_popup_permissions_header": {
+        "message": "সব ওয়েবসাইটে ট্র্যাকার আটকাতে অতিরিক্ত অনুমতি প্রয়োজন",
+        "description": "Shown in the popup and intro page on Safari before being granted permissions to run on all websites"
+    },
+    "safari_popup_permissions_button": {
+        "message": "প্রতিটি ওয়েবসাইটে সবসময় অনুমোদন করুন...",
+        "description": "This translation must match button text in Safari settings. Select the Extensions tab, then select Privacy Badger. This button is shown next to 'Edit Websites...' if Privacy Badger hasn't been granted permissions yet."
+    },
+    "safari_popup_permissions_instructions": {
+        "message": "Safari সেটিংস খুলতে নিচের বোতামে ক্লিক করুন, তারপর $START_BOLD_TAG$\"$ALWAYS_ALLOW$\"$END_BOLD_TAG$-এ ক্লিক করুন",
+        "description": "Shown in the popup on Safari before being granted permissions for all websites",
+        "placeholders": {
+            "start_bold_tag": {
+                "content": "<b>"
+            },
+            "always_allow": {
+                "content": "$1",
+                "example": "Always Allow on Every Website..."
+            },
+            "end_bold_tag": {
+                "content": "</b>"
+            }
+        }
+    },
+    "safari_popup_settings_button": {
+        "message": "Safari সেটিংস খুলুন",
+        "description": "Button shown in popup and intro page on Safari (as well as Privacy Badger's macOS app)"
+    },
+    "safari_popup_permissions_privacy_policy": {
+        "message": "Privacy Badger কখনো আপনার ব্রাউজিং সম্পর্কে তথ্য সংগ্রহ বা শেয়ার করবে না",
+        "description": "Shown in the popup on Safari before being granted permissions for all websites"
+    },
+    "firstRun_title": {
+        "message": "Privacy Badger ইনস্টল করার জন্য ধন্যবাদ!",
+        "description": "Title of intro page"
+    },
+    "intro_logo_alt_text": {
+        "message": "EFF লোগো",
+        "description": "Alt text for EFF logo on the intro page"
+    },
+    "intro_eff_header": {
+        "message": "$START_HTML$EFF$END_HTML$-এর তৈরি একটি গোপনীয়তা টুল, একটি সদস্য-সমর্থিত অলাভজনক সংস্থা",
+        "description": "Message in the header of intro page",
+        "placeholders": {
+            "start_html": {
+                "content": "$1",
+                "example": "<b>"
+            },
+            "end_html": {
+                "content": "$2",
+                "example": "</b>"
+            }
+        }
+    },
+    "intro_nag_header": {
+        "message": "প্রায় শেষ!",
+        "description": "Intro page subheading in Chrome (also in macOS app for Safari)"
+    },
+    "intro_pin_nudge": {
+        "message": "\"$DISABLE_FOR_SITE$\" বোতামে সহজে পৌঁছাতে $START_SPAN_TAG$Privacy Badger-কে আপনার টুলবারে পিন করুন$END_SPAN_TAG$।",
+        "description": "Intro page paragraph in Chrome",
+        "placeholders": {
+            "start_span_tag": {
+                "content": "<b>"
+            },
+            "disable_for_site": {
+                "content": "$1",
+                "example": "Disable for this site"
+            },
+            "end_span_tag": {
+                "content": "</b>"
+            }
+        }
+    },
+    "intro_pin_instructions": {
+        "message": "Privacy Badger-এর আইকন পিন করতে আপনার ব্রাউজার টুলবারের পাজল পিস আইকনে ক্লিক করুন। তারপর Privacy Badger-এর পাশের পিন আইকনে ক্লিক করুন।",
+        "description": "Alt text for pinning instructions image on intro page in Chrome"
+    },
+    "intro_animation_button_stop": {
+        "message": "অ্যানিমেশন থামান",
+        "description": "Intro page button to stop the pinning instructions animation"
+    },
+    "intro_animation_button_play": {
+        "message": "অ্যানিমেশন চালান",
+        "description": "Intro page button to play the pinning instructions animation"
+    },
+    "safari_intro_settings_instructions": {
+        "message": "Safari সেটিংস খুলতে নিচের বোতামে ক্লিক করুন",
+        "description": "Intro page instruction on Safari before being granted permissions for all websites"
+    },
+    "safari_intro_permissions_instructions": {
+        "message": "$START_SPAN_TAG$\"$ALWAYS_ALLOW$\"$END_SPAN_TAG$-এ ক্লিক করুন",
+        "description": "Instruction on intro page on Safari and macOS app that opens after installation",
+        "placeholders": {
+            "start_span_tag": {
+                "content": "<span class='bold'>"
+            },
+            "always_allow": {
+                "content": "$1",
+                "example": "Always Allow on Every Website..."
+            },
+            "end_span_tag": {
+                "content": "</span>"
+            }
+        }
+    },
+    "intro_disable_header": {
+        "message": "ভালো ব্রাউজিং উপভোগের আগে একটি টিপস",
+        "description": "Subheading on intro page for the section explaining the disable button in Firefox"
+    },
+    "intro_disable_button_context": {
+        "message": "Privacy Badger লুকানো ট্র্যাকার থেকে আপনাকে রক্ষা করতে প্রস্তুত। কিন্তু ট্র্যাকার আটকালে কখনো কখনো ওয়েবসাইট ভেঙে যায়।",
+        "description": "First paragraph of the disable button section of intro page"
+    },
+    "intro_disable_button": {
+        "message": "আপনার মনে হলে Privacy Badger কোনো পেজ ভেঙে দিচ্ছে (যেমন একটি ভিডিও চলছে না), $START_HTML$আপনি \"$DISABLE_FOR_SITE$\" বোতামে ক্লিক করে সেই সাইটের জন্য Privacy Badger বন্ধ করতে পারেন।$END_HTML$",
+        "description": "Disable button explainer on intro, options and popup pages",
+        "placeholders": {
+            "start_html": {
+                "content": "$1",
+                "example": "<b>"
+            },
+            "disable_for_site": {
+                "content": "$2",
+                "example": "Disable for this site"
+            },
+            "end_html": {
+                "content": "$3",
+                "example": "</b>"
+            }
+        }
+    },
+    "intro_features_header": {
+        "message": "Privacy Badger ট্র্যাকার থেকে আপনার ব্রাউজিং রক্ষা করে।",
+        "description": "Intro page header introducing Privacy Badger features section"
+    },
+    "intro_features_subheader": {
+        "message": "কীভাবে, জানুন।",
+        "description": "Intro page subheader introducing Privacy Badger features section"
+    },
+    "intro_welcome": {
+        "message": "Privacy Badger স্বয়ংক্রিয়ভাবে লুকানো ট্র্যাকার আটকাতে শেখে। কীভাবে, দেখতে এক মিনিট সময় নিন।",
+        "description": "Intro page welcome paragraph"
+    },
+    "intro_beyond_ads": {
+        "message": "চতুর ট্র্যাকার ধরে ফেলে",
+        "description": "Intro page paragraph heading."
+    },
+    "intro_beyond_ads_paragraph": {
+        "message": "Privacy Badger তথ্য শেয়ার ও বিক্রি থেকে আপনাকে বাদ দিতে <a href='https://globalprivacycontrol.org/' target='_blank'>Global Privacy Control signal</a> পাঠায়, আর কোম্পানিগুলোকে আপনাকে ট্র্যাক না করতে বলতে <a href='https://www.eff.org/issues/do-not-track' target='_blank'>Do Not Track signal</a> পাঠায়।",
+        "description": "Intro page paragraph"
+    },
+    "intro_beyond_ads_paragraph2": {
+        "message": "তারা এসব signal উপেক্ষা করলে Privacy Badger তাদের আটকাতে শিখবে—তারা বিজ্ঞাপনদাতা হোক বা অন্য ধরনের ট্র্যাকার।",
+        "description": "Intro page paragraph"
+    },
+    "intro_not_an_adblocker": {
+        "message": "বিজ্ঞাপন আটকানোর টুল নয়",
+        "description": "Intro page paragraph heading."
+    },
+    "intro_learns_paragraph": {
+        "message": "Privacy Badger তাদের আচরণের ভিত্তিতে স্বয়ংক্রিয়ভাবে ট্র্যাকার আবিষ্কার করে।",
+        "description": "Intro page paragraph."
+    },
+    "intro_not_an_adblocker_paragraph2": {
+        "message": "লুকানো ট্র্যাকিং নানা ভাবে হয়; বিজ্ঞাপন তার দৃশ্যমান অংশ মাত্র। Privacy Badger বিজ্ঞাপন আটকায় না, যদি না সেগুলো আপনাকে ট্র্যাক করে।",
+        "description": "Intro page paragraph"
+    },
+    "intro_open_popup": {
+        "message": "Privacy Badger-এর পপআপ খুলে দেখুন",
+        "description": "Shown above an image of the Privacy Badger icon circled on the browser toolbar."
+    },
+    "intro_open_popup_alt": {
+        "message": "Privacy Badger আইকন ঘেরা ব্রাউজার টুলবার",
+        "description": "Alt text for toolbar icon image, which is shown below the intro_open_popup header."
+    },
+    "intro_donate_heading": {
+        "message": "গোপনীয়তা একটি দলগত খেলা!",
+        "description": "Part of the 'donate' section on the intro page."
+    },
+    "intro_donate1": {
+        "message": "Privacy Badger ব্যবহার করলে আপনি <a href='https://www.eff.org/' target='_blank'>Electronic Frontier Foundation</a> এবং লক্ষ লক্ষ অন্য ব্যবহারকারীর সঙ্গে গোপনীয়তার লড়াইয়ে যোগ দেন। আমরা অনলাইনে আপনার অধিকারের জন্য লড়াই করা একটি অলাভজনক সংস্থা। যোগ দেওয়ার জন্য ধন্যবাদ!",
+        "description": "Part of the 'donate' section on the intro page."
+    },
+    "intro_donate_subheading": {
+        "message": "দান করে আমাদের সাহায্য করুন",
+        "description": "Subheader above the Donate button on the intro page"
+    },
+    "donate_to_eff": {
+        "message": "EFF-কে দান করুন",
+        "description": "A button on the intro page"
+    },
+    "share_button_title_facebook": {
+        "message": "Facebook-এ শেয়ার করুন",
+        "description": "Text shown when you hover over the social sharing buttons on the intro page."
+    },
+    "share_button_title_mastodon": {
+        "message": "Mastodon-এ শেয়ার করুন",
+        "description": "Text shown when you hover over the social sharing buttons on the intro page."
+    },
+    "share_button_title_bluesky": {
+        "message": "Bluesky-তে শেয়ার করুন",
+        "description": "Text shown when you hover over the social sharing buttons on the intro page."
+    },
+    "intro_link_policy": {
+        "message": "গোপনীয়তা নীতি",
+        "description": "Shown at the bottom of the intro page."
+    },
+    "options_title": {
+        "message": "Privacy Badger বিকল্প",
+        "description": "Page title and heading text of options page"
+    },
+    "disabled_sites": {
+        "message": "বন্ধ করা সাইট",
+        "description": "Options page tab heading"
+    },
+    "options_disable_tip_title": {
+        "message": "সাইট না ছেড়ে Privacy Badger কীভাবে বন্ধ করবেন",
+        "description": "Title of tip container on Disabled Sites tab"
+    },
+    "options_disable_tip_alt": {
+        "message": "প্রথমে আপনার ব্রাউজার টুলবারে Privacy Badger-এর আইকনে ক্লিক করুন। তারপর \"$DISABLE_FOR_SITE$\" বোতামে ক্লিক করুন।",
+        "description": "Alt text for image inside tip container on Disabled Sites tab",
+        "placeholders": {
+            "disable_for_site": {
+                "content": "$1",
+                "example": "Disable for this site"
+            }
+        }
+    },
+    "disabled_for_these_domains": {
+        "message": "নিচের সাইটগুলোতে Privacy Badger বন্ধ আছে। এর মানে, এখানে তালিকাভুক্ত সাইটগুলোতে গেলে Privacy Badger কিছুই আটকাবে না, এবং Do Not Track বা Global Privacy Control signal পাঠাবে না।",
+        "description": "Intro text on the Disabled Sites options page tab"
+    },
+    "add_domain_button": {
+        "message": "সাইট যোগ করুন",
+        "description": "Button on the Disabled Sites options page tab"
+    },
+    "remove_button": {
+        "message": "নির্বাচিতগুলো সরান",
+        "description": "Button on the Disabled Sites options page tab"
+    },
+    "invalid_domain": {
+        "message": "অনুগ্রহ করে একটি বৈধ ডোমেইন বা URL যোগ করুন",
+        "description": "Error text for the form on the Disabled Sites options page tab"
+    },
+    "options_general_settings": {
+        "message": "সাধারণ সেটিংস",
+        "description": "This is an options page tab heading."
+    },
+    "options_safari_icon_style_checkbox": {
+        "message": "Safari-ধাঁচের টুলবার আইকন ব্যবহার করুন",
+        "description": "Checkbox label in general settings on Safari"
+    },
+    "show_counter_checkbox": {
+        "message": "ট্র্যাকারের সংখ্যা দেখান",
+        "description": "Checkbox label in general settings."
+    },
+    "options_enable_dnt_checkbox": {
+        "message": "ওয়েবসাইটগুলোকে \"<a href='https://globalprivacycontrol.org/' target='_blank'>Global Privacy Control</a>\" এবং \"<a href='https://www.eff.org/issues/do-not-track' target='_blank'>Do Not Track</a>\" signal পাঠান",
+        "description": "Checkbox label for toggling GPC and DNT signals, found in general settings."
+    },
+    "options_dnt_policy_setting": {
+        "message": "<a target='_blank' href='https://www.eff.org/privacybadger/faq#What-is-a-third-party-tracker'>তৃতীয় পক্ষের ডোমেইনগুলো</a> <a target='_blank' href='https://www.eff.org/dnt-policy'>EFF-এর Do Not Track নীতি</a> মেনে চলে কিনা দেখুন",
+        "description": "Checkbox label in general settings."
+    },
+    "options_privacy_settings": {
+        "message": "গোপনীয়তা",
+        "description": "Subheading in general settings."
+    },
+    "options_disable_hyperlink_auditing": {
+        "message": "সাইটগুলোকে আপনি কোন লিংকে ক্লিক করেন তা ট্র্যাক করা থেকে আটকান (\"hyperlink auditing\")",
+        "description": "Checkbox label in general settings."
+    },
+    "options_disable_network_prediction": {
+        "message": "Prefetching বন্ধ করুন",
+        "description": "Checkbox label in general settings."
+    },
+    "options_disable_google_nav_error_service": {
+        "message": "আপনি যে ওয়েব ঠিকানায় যান তা Google-কে পাঠানো বন্ধ করুন। এতে পেজ খুঁজে না পেলে একই রকম পেজের পরামর্শ বন্ধ হয়ে যাবে।",
+        "description": "(Chrome only) Checkbox label in general settings."
+    },
+    "options_disable_floc": {
+        "message": "Google-এর \"Privacy Sandbox\" বিজ্ঞাপন ট্র্যাকিং বন্ধ করুন",
+        "description": "Checkbox label in general settings. For what this disables, see https://www.eff.org/deeplinks/2024/07/why-privacy-badger-opts-you-out-googles-privacy-sandbox"
+    },
+    "options_advanced_settings": {
+        "message": "উন্নত",
+        "description": "Subheading in general settings."
+    },
+    "options_learn_setting": {
+        "message": "আপনার ব্রাউজিং থেকে নতুন ট্র্যাকার আটকাতে শিখুন",
+        "description": "Checkbox label in general settings."
+    },
+    "local_learning_warning": {
+        "message": "শেখা চালু করলে ওয়েবসাইটের কাছে আপনি আরও শনাক্তযোগ্য হতে পারেন",
+        "description": "Tooltip in general settings."
+    },
+    "options_show_nontracking_domains_checkbox": {
+        "message": "যেসব ডোমেইন আপনাকে ট্র্যাক করছে বলে মনে হয় না সেগুলো দেখান",
+        "description": "Checkbox label in general settings. Should match wording used in the 'non_tracker' message."
+    },
+    "options_incognito_setting": {
+        "message": "Private/Incognito উইন্ডোতে শিখুন",
+        "description": "Checkbox label in general settings."
+    },
+    "options_incognito_warning": {
+        "message": "Private/Incognito উইন্ডোতে শেখা চালু করলে আপনার কম্পিউটারে ব্যক্তিগত ব্রাউজিং ইতিহাসের চিহ্ন থেকে যেতে পারে। ডিফল্টভাবে Privacy Badger Private/Incognito উইন্ডোতে ইতিমধ্যে জানা ট্র্যাকার আটকাবে, কিন্তু নতুন ট্র্যাকার সম্পর্কে শিখবে না। আপনার অনেক ব্রাউজিং Private/Incognito উইন্ডোতে হলে এই বিকল্পটি চালু করতে চাইতে পারেন।",
+        "description": "Tooltip in general settings."
+    },
+    "options_widget_replacement_tab": {
+        "message": "Widget প্রতিস্থাপন",
+        "description": "Options page tab heading"
+    },
+    "options_widget_replacement_desc": {
+        "message": "সামাজিক বোতাম ও অন্য সম্ভাব্য উপকারী (ভিডিও, অডিও, মন্তব্য) widget আটকানোর সময় Privacy Badger সেগুলোকে ক্লিক করে সক্রিয় করার placeholder দিয়ে প্রতিস্থাপন করতে পারে।",
+        "description": "Introduction to the Widget Replacement tab on the options page"
+    },
+    "options_widget_exceptions_header": {
+        "message": "Widget ব্যতিক্রম",
+        "description": "Header text on the Widget Replacement tab"
+    },
+    "options_hide_social_widgets": {
+        "message": "নিচের widgetগুলো আটকান কিন্তু প্রতিস্থাপন করবেন না:",
+        "description": "Label for a form on the Widget Replacement tab"
+    },
+    "options_widget_site_exceptions_header": {
+        "message": "সাইট ব্যতিক্রম",
+        "description": "Header text on the Widget Replacement tab"
+    },
+    "options_widget_site_exceptions_label": {
+        "message": "এসব সাইটে widget সবসময় অনুমোদন করুন:",
+        "description": "Label for a form on the Widget Replacement tab"
+    },
+    "options_domain_list_tab": {
+        "message": "ট্র্যাকিং ডোমেইন",
+        "description": "This is an options page tab heading."
+    },
+    "options_domain_list_trackers": {
+        "message": "Privacy Badger এখন পর্যন্ত $COUNT$টি সম্ভাব্য $TRACKER_LINK_START$ট্র্যাকিং ডোমেইন$TRACKER_LINK_END$ আটকানোর সিদ্ধান্ত নিয়েছে",
+        "description": "Shown on the Tracking Domains tab on the options page after Privacy Badger learned to block one or more domains",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "900"
+            },
+            "tracker_link_start": {
+                "content": "$2",
+                "example": "<a href='https://privacybadger.org/#What-is-a-third-party-tracker'>"
+            },
+            "tracker_link_end": {
+                "content": "</a>"
+            }
+        }
+    },
+    "options_domain_list_no_trackers": {
+        "message": "Privacy Badger এখনো কোনো $LINK_START$ট্র্যাকিং ডোমেইন$LINK_END$ শনাক্ত করেনি। ব্রাউজ করতে থাকুন!",
+        "description": "Shown on the Tracking Domains tab on the options page if all tracking domains have been removed.",
+        "placeholders": {
+            "link_start": {
+                "content": "$1",
+                "example": "<a href='http://example.com'>"
+            },
+            "link_end": {
+                "content": "</a>"
+            }
+        }
+    },
+    "what_is_a_tracker": {
+        "message": "ট্র্যাকার কী?",
+        "description": "Tooltip shown over the 'tracking domains' link under the Tracking Domains tab on the options page."
+    },
+    "options_domain_search": {
+        "message": "ডোমেইন খুঁজুন:",
+        "description": "Label for a text input box on the Tracking Domains options page tab."
+    },
+    "options_domain_search_tooltip": {
+        "message": "ডোমেইন বাদ দিতে আপনার অনুসন্ধান শব্দের আগে \"-\" বসান। যেমন, \".co -.com\" .co ও .co.uk দেখাবে কিন্তু .com ডোমেইন দেখাবে না।",
+        "description": "Tooltip for an \"information\" icon next to the domain search input on the Tracking Domains options page tab."
+    },
+    "options_domain_type_filter": {
+        "message": "ধরন অনুযায়ী ফিল্টার করুন:",
+        "description": "Label for a dropdown control on the Tracking Domains options page tab."
+    },
+    "options_domain_filter_all": {
+        "message": "সব",
+        "description": "Dropdown control setting on the Tracking Domains options page tab."
+    },
+    "options_domain_filter_user": {
+        "message": "ব্যবহারকারী-নিয়ন্ত্রিত",
+        "description": "Dropdown control setting on the Tracking Domains options page tab."
+    },
+    "options_domain_filter_dnt": {
+        "message": "EFF-এর DNT নীতি মেনে চলে",
+        "description": "Dropdown control setting on the Tracking Domains options page tab."
+    },
+    "options_domain_status_filter": {
+        "message": "অবস্থা অনুযায়ী ফিল্টার করুন:",
+        "description": "Label for a dropdown control on the Tracking Domains options page tab."
+    },
+    "options_domain_filter_block": {
+        "message": "আটকানো",
+        "description": "Dropdown control setting on the Tracking Domains options page tab."
+    },
+    "options_domain_filter_cookieblock": {
+        "message": "আংশিকভাবে আটকানো",
+        "description": "Dropdown control setting on the Tracking Domains options page tab."
+    },
+    "options_domain_filter_allow": {
+        "message": "অনুমোদিত",
+        "description": "Dropdown control setting on the Tracking Domains options page tab."
+    },
+    "options_show_not_yet_blocked": {
+        "message": "যেসব ডোমেইন আটকানোর সিদ্ধান্ত আপনার Badger এখনো নেয়নি সেগুলো দেখান",
+        "description": "Checkbox label on the Tracking Domains tab. Should match wording used in the 'not_yet_blocked_header' message. Only visible when 'learn to block new trackers' is enabled."
+    },
+    "options_hide_in_seed": {
+        "message": "সর্বশেষ pre-trained তালিকায় থাকা ডোমেইন লুকান",
+        "description": "Checkbox label on the Tracking Domains tab. Only visible when 'learn to block new trackers' is enabled."
+    },
+    "options_domain_list_sites": {
+        "message": "$DOMAIN$-কে নিচের সাইটগুলোতে ট্র্যাকিং করতে দেখা গেছে:",
+        "description": "Part of a tooltip available for each domain in the tracking domains list on the options page.",
+        "placeholders": {
+            "domain": {
+                "content": "$1",
+                "example": "example.com"
+            }
+        }
+    },
+    "options_domain_remove": {
+        "message": "$DOMAIN$ সরান",
+        "description": "Alt text for the remove domain icon in the list of tracking domains on the options page",
+        "placeholders": {
+            "domain": {
+                "content": "$1",
+                "example": "example.com"
+            }
+        }
+    },
+    "options_remove_origin_confirm": {
+        "message": "আপনি কি নিশ্চিত যে এই ডোমেইনটি Privacy Badger থেকে সরাতে চান?",
+        "description": "Confirmation shown when you click to remove a domain the list of tracking domains on the options page"
+    },
+    "data_settings": {
+        "message": "তথ্য পরিচালনা",
+        "description": "This is an options page tab heading."
+    },
+    "manage_data_intro": {
+        "message": "ব্যবহারকারীর তথ্য আমদানি:<ul><li>সাধারণ সেটিংস ওভাররাইট করে</li><li>বন্ধ করা সাইটের তালিকা একত্র করে</li><li>Privacy Badger যেসব ট্র্যাকার দেখেছে সে সম্পর্কে তথ্য একত্র করে</li><li>স্লাইডার কাস্টমাইজেশন ওভাররাইট করে</li></ul>",
+        "description": "A brief explanation of what happens when you import Badger user data. Shown above the import/export user data buttons under the Manage Data options page tab."
+    },
+    "export_user_data": {
+        "message": "ব্যবহারকারীর তথ্য রপ্তানি করুন",
+        "description": ""
+    },
+    "download": {
+        "message": "ডাউনলোড",
+        "description": "Button text shown under both 'export_user_data' and 'download_cloud' headings."
+    },
+    "import_user_data": {
+        "message": "ব্যবহারকারীর তথ্য আমদানি করুন",
+        "description": ""
+    },
+    "import": {
+        "message": "আমদানি করুন",
+        "description": ""
+    },
+    "import_select_file": {
+        "message": "অনুগ্রহ করে আমদানির জন্য একটি ফাইল নির্বাচন করুন।",
+        "description": ""
+    },
+    "invalid_json": {
+        "message": "অবৈধ JSON ফাইল।",
+        "description": ""
+    },
+    "import_successful": {
+        "message": "ট্র্যাকার তালিকা ও সেটিংস সফলভাবে হালনাগাদ হয়েছে!",
+        "description": ""
+    },
+    "sync_intro": {
+        "message": "Cloud sync:<ul><li>Firefox/Chrome Sync প্রয়োজন</li><li>আপলোড cloud-এ থাকা যেকোনো Privacy Badger তথ্য ওভাররাইট করে</li><li>ডাউনলোড আপনার Badger বন্ধ থাকা সাইটের তালিকা একত্র করে</li></ul>",
+        "description": "A brief explanation of how syncing works. Shown above the upload/download cloud data buttons under the Manage Data options page tab."
+    },
+    "upload_cloud": {
+        "message": "বন্ধ করা সাইট cloud-এ রপ্তানি করুন",
+        "description": "Button title for uploading data to the cloud on Manage Data options page tab."
+    },
+    "upload": {
+        "message": "আপলোড",
+        "description": "Button label for uploading data to the cloud on Manage Data options page tab."
+    },
+    "download_cloud": {
+        "message": "বন্ধ করা সাইট cloud থেকে আমদানি করুন",
+        "description": "Button title for downloading data from the cloud on Manage Data options page tab."
+    },
+    "download_cloud_success": {
+        "message": "Cloud তথ্য সফলভাবে আমদানি হয়েছে।",
+        "description": "Message displayed to the user after successfully merging cloud data."
+    },
+    "download_cloud_failure": {
+        "message": "Cloud তথ্য ডাউনলোড করা যায়নি।",
+        "description": "Message displayed to the user after failing to download cloud data."
+    },
+    "upload_cloud_success": {
+        "message": "তথ্য সফলভাবে cloud-এ আপলোড হয়েছে",
+        "description": "Message displayed to the user after successfully uploading local data."
+    },
+    "upload_cloud_failure": {
+        "message": "তথ্য cloud-এ আপলোড করা যায়নি",
+        "description": "Message displayed to the user after failing to upload local data."
+    },
+    "download_cloud_no_data": {
+        "message": "ডাউনলোড করার মতো কোনো cloud তথ্য নেই।",
+        "description": "'Error' message when there is on cloud data to download."
+    },
+    "reset_data": {
+        "message": "ট্র্যাকিং ডোমেইন রিসেট করুন",
+        "description": "Caption above reset button"
+    },
+    "reset": {
+        "message": "রিসেট",
+        "description": "Options page button, under the Manage Data tab"
+    },
+    "reset_data_confirm": {
+        "message": "ট্র্যাকিং ডোমেইন রিসেট করলে:\n\n  • আপনার ব্রাউজিং থেকে Privacy Badger যেসব ট্র্যাকার সম্পর্কে শিখেছে তার সব তথ্য মুছে যাবে\n  • ট্র্যাকিং ডোমেইন তালিকা সর্বশেষ pre-trained তালিকায় ফিরে যাবে (আরও জানতে www.eff.org/badger-pretraining দেখুন)",
+        "description": "Pop-up triggered when the reset_data button is clicked"
+    },
+    "remove_all_data": {
+        "message": "সব ট্র্যাকিং ডোমেইন সরান",
+        "description": "Caption above remove_all button"
+    },
+    "remove_all": {
+        "message": "সব সরান",
+        "description": "Options page button, under the Manage Data tab"
+    },
+    "remove_all_data_confirm": {
+        "message": "সব ট্র্যাকিং ডোমেইন সরালে:\n\n  • Privacy Badger ট্র্যাকার সম্পর্কে যা জানে সব মুছে যাবে\n  • আপনার ব্রাউজিং থেকে আবার শেখার সুযোগ না পাওয়া পর্যন্ত Privacy Badger কিছুই আটকাবে না",
+        "description": "Pop-up triggered when the remove_all_data button is clicked"
+    },
+    "intro_text1": {
+        "message": "আপনি এখন Privacy Badger দ্বারা সুরক্ষিত।",
+        "description": "First part of a reminder to visit the intro page. Shown in popup until the user clicks on the reminder link or browses through the intro page."
+    },
+    "intro_text2": {
+        "message": "Privacy Badger কীভাবে কাজ করে জানতে দ্রুত টিউটোরিয়ালের জন্য নিচে ক্লিক করুন।",
+        "description": "Second part of a reminder to visit the intro page"
+    },
+    "first_run_text": {
+        "message": "Privacy Badger কীভাবে আপনার গোপনীয়তা রক্ষা করে জানুন",
+        "description": "Part of a reminder to visit the intro page. Shown in popup until the user clicks on the reminder link or browses through the intro page."
+    },
+    "learn_more_link": {
+        "message": "আরও জানতে $LINK$ দেখুন।",
+        "description": "Reusable 'learn more link' message",
+        "placeholders": {
+            "link": {
+                "content": "$1",
+                "example": "<a href='https://example.com'>example.com</a>"
+            }
+        }
+    },
+    "learn_more": {
+        "message": "আরও জানুন",
+        "description": "Reusable 'learn more' message used as alt text for help icons, etc."
+    },
+    "social_tooltip_pb_has_replaced": {
+        "message": "Privacy Badger এই $BUTTON$ বোতামটি প্রতিস্থাপন করেছে",
+        "description": "Tooltip shown over a replaced social button. For example, \"Privacy Badger has replaced this Facebook Like button\". See also the widget_placeholder_pb_has_replaced message.",
+        "placeholders": {
+            "button": {
+                "content": "$1",
+                "example": "Facebook Like"
+            }
+        }
+    },
+    "widget_placeholder_pb_has_replaced": {
+        "message": "Privacy Badger $START_ANCHOR_TAG$এই $WIDGET$ widgetটি$END_ANCHOR_TAG$ প্রতিস্থাপন করেছে",
+        "description": "Text shown inside a replaced widget's placeholder. For example, \"Privacy Badger has replaced this Google reCAPTCHA widget\". See also the social_tooltip_pb_has_replaced message.",
+        "placeholders": {
+            "widget": {
+                "content": "$1",
+                "example": "Google reCAPTCHA"
+            },
+            "start_anchor_tag": {
+                "content": "$2",
+                "example": "<a href='https://vimeo.com/76979871'>"
+            },
+            "end_anchor_tag": {
+                "content": "$3",
+                "example": "</a>"
+            }
+        }
+    },
+    "allow_once": {
+        "message": "একবার অনুমোদন করুন",
+        "description": "Button in the placeholder shown in place of certain third-party (video, audio, commenting) widgets. Clicking it will allow the third-party widget to load this one time only."
+    },
+    "allow_on_site": {
+        "message": "এই সাইটে সবসময় অনুমোদন করুন",
+        "description": "Button in the placeholder shown in place of certain third-party (video, audio, commenting) widgets. Clicking this button will always allow the widget to load on this particular site."
+    },
+    "safari_app_instructions_intro": {
+        "message": "Privacy Badger স্বয়ংক্রিয়ভাবে ট্র্যাকার থেকে আপনাকে রক্ষা করে। এটি চালু করতে $START_SPAN_TAG$Safari সেটিংস খুলুন$END_SPAN_TAG$:",
+        "description": "Instructions on macOS app for Safari that opens after installation",
+        "placeholders": {
+            "start_span_tag": {
+                "content": "<span class='bold'>"
+            },
+            "end_span_tag": {
+                "content": "</span>"
+            }
+        }
+    },
+    "safari_app_checkbox_instructions": {
+        "message": "Privacy Badger-এর পাশের $START_SPAN_TAG$বাক্সে টিক দিন$END_SPAN_TAG$",
+        "description": "Instructions on macOS app for Safari that opens after installation",
+        "placeholders": {
+            "start_span_tag": {
+                "content": "<span class='bold'>"
+            },
+            "end_span_tag": {
+                "content": "</span>"
+            }
+        }
+    }
+}
