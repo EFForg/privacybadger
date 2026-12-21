@@ -554,9 +554,7 @@ function isRestrictedUrl(url) {
     }
   }
 
-  // permitted schemes from
-  // https://developer.chrome.com/extensions/match_patterns
-  return !(url.startsWith('http') || url.startsWith('file'));
+  return !url.startsWith('http');
 }
 
 function difference(arr1 = [], arr2 = []) {
