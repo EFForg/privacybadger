@@ -27,7 +27,9 @@ import utils from "../../js/utils.js";
  * @returns {Array<String>}
  */
 function convertHostsToMatchPatterns(hosts) {
-  return hosts.map(site => {
+  // first remove any empty entries
+  // to avoid breaking content script registration
+  return hosts.filter(host => !!host).map(site => {
     if (site.startsWith("*")) {
       site = site.slice(1);
       if (site.startsWith(".")) {
