@@ -241,6 +241,17 @@ function subscribeToActionMapUpdates() {
     log("[DNR] Size of fp_scripts rules queue:", Object.keys(fpStoreUpdateQueue).length);
 
     for (let domain in fpStoreUpdateQueue) {
+      let removeFpRuleIds = existingRules
+        .filter(r =>
+          (r.priority == constants.DNR_FP_SCRIPT_BLOCK ||
+            r.priority == constants.DNR_FP_SCRIPT_SURROGATE_REDIRECT) &&
+          r.condition.requestDomains &&
+          r.condition.requestDomains[0] == domain)
+        .map(r => r.id);
+      if (removeFpRuleIds.length) {
+        opts.removeRuleIds = opts.removeRuleIds.concat(removeFpRuleIds);
+      }
+
       // block rules
       for (let path of fpStoreUpdateQueue[domain]) {
         opts.addRules.push(dnrUtils.makeDnrFpScriptBlockRule(
