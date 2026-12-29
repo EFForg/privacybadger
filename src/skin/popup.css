@@ -338,27 +338,27 @@ body#main #pbInstructions a, #firstparty-protections-container a, #donate a {
 body#main #pbInstructions a:hover, #firstparty-protections-container a:hover, #donate a:hover {
     color: #ec9329;
 }
-#instructions-firstparty-description, #youtube-message {
+#instructions-firstparty-description, #youtube-message, #facebook-message {
     background-color: #e8e9ea;
     color: #555;
     padding: 8px;
     font-size: 12px;
 }
 
-#youtube-message {
+#youtube-message, #facebook-message {
     font-size: 14px;
 }
 
-#report-youtube-message-container {
+#report-youtube-message-container, #report-facebook-message-container {
     font-size: 14px;
     padding-bottom: 10px;
 }
 
-#report-youtube-message a, #report-youtube-message {
+#report-youtube-message a, #report-youtube-message, #report-facebook-message a, #report-facebook-message {
     color: #F06A0A;
 }
 
-#report-youtube-message a:hover {
+#report-youtube-message a:hover, #report-facebook-message a:hover {
     color: #ec9329
 }
 
@@ -588,7 +588,7 @@ body#main .tooltipster-sidetip .tooltipster-box {
     top: -8px;
 }
 
-#firstparty-protections-container, #youtube-message-container {
+#firstparty-protections-container, #site-notice-container {
     border-bottom: 1px solid #d3d3d3;
     margin: 10px 0;
     padding-bottom: 5px;
@@ -772,7 +772,7 @@ body#main .tooltipster-sidetip .tooltipster-box {
         background-color: #3a3a3a;
      }
 
-    #instructions-firstparty-description, #youtube-message {
+    #instructions-firstparty-description, #youtube-message, #facebook-message {
         background-color: #3a3a3a;
         color: #ddd;
     }

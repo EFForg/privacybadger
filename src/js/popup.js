@@ -172,6 +172,10 @@ function init() {
       $('#report-youtube-message').html(chrome.i18n.getMessage("popup_info_youtube") + " " + chrome.i18n.getMessage('learn_more_link', ['<a target=_blank href="https://privacybadger.org/#Is-Privacy-Badger-breaking-YouTube">privacybadger.org</a>']));
       $("#report-youtube-message-container").show();
     }
+    if (POPUP_DATA.tabHost === "www.facebook.com" || POPUP_DATA.tabHost === "m.facebook.com" || POPUP_DATA.tabHost === "facebook.com") {
+      $('#report-facebook-message').html(chrome.i18n.getMessage("popup_info_facebook") + " " + chrome.i18n.getMessage('learn_more_link', ['<a target=_blank href="https://privacybadger.org/#What-about-tracking-by-the-sites-I-actively-visit%2c-like-NYTimes.com-or-Facebook.com">privacybadger.org</a>']));
+      $("#report-facebook-message-container").show();
+    }
   });
   $("#report-cancel").on("click", function() {
     clearSavedErrorText();
@@ -209,8 +213,13 @@ function init() {
 
   // show YouTube message if the current tab is YouTube
   if (POPUP_DATA.enabled && (POPUP_DATA.tabHost === "www.youtube.com" || POPUP_DATA.tabHost === "m.youtube.com")) {
-    $('#youtube-message').html(chrome.i18n.getMessage("popup_info_youtube") + " " + chrome.i18n.getMessage('learn_more_link', ['<a target=_blank href="https://privacybadger.org/#Is-Privacy-Badger-breaking-YouTube">privacybadger.org</a>']));
-    $("#youtube-message-container").show();
+    $('#youtube-message').html(chrome.i18n.getMessage("popup_info_youtube") + " " + chrome.i18n.getMessage('learn_more_link', ['<a target=_blank href="https://privacybadger.org/#Is-Privacy-Badger-breaking-YouTube">privacybadger.org</a>'])).show();
+    $("#site-notice-container").show();
+  }
+
+  if (POPUP_DATA.enabled && (POPUP_DATA.tabHost === "facebook.com" || POPUP_DATA.tabHost.endsWith(".facebook.com"))) {
+    $('#facebook-message').html(chrome.i18n.getMessage("popup_info_facebook") + " " + chrome.i18n.getMessage('learn_more_link', ['<a target=_blank href="https://privacybadger.org/#What-about-tracking-by-the-sites-I-actively-visit%2c-like-NYTimes.com-or-Facebook.com">privacybadger.org</a>'])).show();
+    $("#site-notice-container").show();
   }
 
   // avoid options (Edge and Firefox) and help (Firefox) pages
