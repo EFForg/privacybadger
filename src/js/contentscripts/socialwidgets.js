@@ -166,14 +166,18 @@ function _createButtonReplacement(widget, callback) {
   let buttonData = widget.replacementButton,
     button_type = buttonData.type;
 
+  let tooltipText = TRANSLATIONS.social_tooltip_pb_has_replaced.replace("XXX", () => widget.name);
+
+  // wrapper gives the tooltip a positioned anchor; the click target
+  // remains the button
+  let wrapper = document.createElement("span");
+  wrapper.setAttribute("style", "position: relative !important; display: inline-block !important;");
+
   let button = document.createElement("img");
   button.setAttribute("src", buttonData.buttonUrl);
-
-  // TODO use custom tooltip to support RTL locales?
-  button.setAttribute(
-    "title",
-    TRANSLATIONS.social_tooltip_pb_has_replaced.replace("XXX", widget.name)
-  );
+  button.setAttribute("aria-label", tooltipText);
+  button.setAttribute("role", "button");
+  button.setAttribute("tabindex", "0");
 
   let styleAttrs = [
     "border: none",
@@ -183,27 +187,78 @@ function _createButtonReplacement(widget, callback) {
   ];
   button.setAttribute("style", styleAttrs.join(" !important;") + " !important");
 
-  // normal button type; just open a new window when clicked
-  if (button_type === 0) {
-    let popup_url = buttonData.details + encodeURIComponent(window.location.href);
+  // the tooltip is rendered above the button and can overflow viewport edges
+  // or be clipped by an overflow:hidden ancestor
+  let tooltip = document.createElement("span");
+  tooltip.id = _make_id("pb-tooltip");
+  tooltip.setAttribute("role", "tooltip");
+  tooltip.setAttribute("dir", TRANSLATIONS.rtl ? "rtl" : "ltr");
+  tooltip.textContent = tooltipText;
+  tooltip.setAttribute("style", [
+    "position: absolute",
+    "bottom: 100%",
+    "left: 50%",
+    "transform: translateX(-50%)",
+    "max-width: 240px",
+    "padding: 4px 8px",
+    "font-family: helvetica, arial, sans-serif",
+    "font-size: 12px",
+    "line-height: 1.4",
+    "white-space: normal",
+    "word-wrap: break-word",
+    "text-align: center",
+    "color: #fff",
+    "background-color: rgba(0, 0, 0, 0.85)",
+    "border-radius: 4px",
+    "direction: " + (TRANSLATIONS.rtl ? "rtl" : "ltr"),
+    "z-index: 2147483647",
+    "visibility: hidden",
+  ].join(" !important;") + " !important");
 
-    button.addEventListener("click", function (e) {
-      if (!e.isTrusted) { return; }
-      window.open(popup_url);
-    });
-
-  // in place button type; replace the existing button
-  // with an iframe when clicked
-  } else if (button_type == 1) {
-    let iframe_url = buttonData.details + encodeURIComponent(window.location.href);
-
-    button.addEventListener("click", function (e) {
-      if (!e.isTrusted) { return; }
-      replaceButtonWithIframeAndUnblockTracker(button, widget.name, iframe_url);
-    }, { once: true });
+  function showTooltip() {
+    tooltip.style.setProperty("visibility", "visible", "important");
   }
 
-  callback(button);
+  function hideTooltip() {
+    tooltip.style.setProperty("visibility", "hidden", "important");
+  }
+
+  button.setAttribute("aria-describedby", tooltip.id);
+
+  button.addEventListener("mouseenter", showTooltip);
+  button.addEventListener("mouseleave", hideTooltip);
+  button.addEventListener("focus", showTooltip);
+  button.addEventListener("blur", hideTooltip);
+
+  wrapper.appendChild(button);
+  wrapper.appendChild(tooltip);
+
+  // normal button type; just open a new window when clicked
+  // in place button type; replace the button with an iframe when clicked
+  let activate = null;
+  if (button_type === 0) {
+    let popup_url = buttonData.details + encodeURIComponent(window.location.href);
+    activate = () => window.open(popup_url);
+  } else if (button_type == 1) {
+    let iframe_url = buttonData.details + encodeURIComponent(window.location.href);
+    activate = () => replaceButtonWithIframeAndUnblockTracker(wrapper, widget.name, iframe_url);
+  }
+
+  if (activate) {
+    button.addEventListener("click", function (e) {
+      if (!e.isTrusted) { return; }
+      activate();
+    }, { once: button_type == 1 });
+    // keyboard support: a focused img+role="button" does not fire click on
+    // Enter/Space by itself, so run the same action directly
+    button.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") { return; }
+      e.preventDefault();
+      activate();
+    });
+  }
+
+  callback(wrapper);
 }
 
 function _createWidgetReplacement(widget, trackerElem, callback) {
@@ -228,7 +283,7 @@ function _createWidgetReplacement(widget, trackerElem, callback) {
  * Unblocks the given widget and replaces the given button with an iframe
  * pointing to the given URL.
  *
- * @param {Element} button the DOM element of the button to replace
+ * @param {Element} button the (wrapped) replacement element to replace
  * @param {String} widget_name the name of the replacement widget
  * @param {String} iframeUrl the URL of the iframe to replace the button
  */
