@@ -309,6 +309,18 @@
         "message": "Ads not blocked? YouTube not working? It's probably not because of Privacy Badger.",
         "description": "Message in the popup when users visit YouTube.com"
     },
+    "popup_info_facebook": {
+        "message": "No trackers blocked on Facebook? Facebook does not use $LINK_START$“third party” trackers$LINK_END$.",
+        "description": "Message in the popup when users visit Facebook.com",
+        "placeholders": {
+            "link_start": {
+                "content": "<a href='https://privacybadger.org/#What-is-a-third-party-tracker' target='_blank'>"
+            },
+            "link_end": {
+                "content": "</a>"
+            }
+        }
+    },
     "extension_error_text": {
         "message": "Please $LINK_START$tell us$LINK_END$ about the following error:",
         "description": "Shown in the popup when there is an extension error we want to encourage the user to tell us about.",

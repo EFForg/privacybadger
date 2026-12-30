@@ -36,6 +36,38 @@ const DOMAIN_TOOLTIP_CONF = {
   side: 'bottom',
 };
 
+const SITE_NOTICES = [
+  {
+    matchesHost: host => host === "www.youtube.com" || host === "m.youtube.com",
+    messageKey: "popup_info_youtube",
+    learnMoreUrl: "https://privacybadger.org/#Is-Privacy-Badger-breaking-YouTube",
+    popupMessageSelector: "#youtube-message",
+    reportMessageSelector: "#report-youtube-message",
+    reportContainerSelector: "#report-youtube-message-container"
+  },
+  {
+    matchesHost: host => host === "facebook.com" || (host && host.endsWith(".facebook.com")),
+    messageKey: "popup_info_facebook",
+    learnMoreUrl: "https://privacybadger.org/#What-about-tracking-by-the-sites-I-actively-visit%2c-like-NYTimes.com-or-Facebook.com",
+    popupMessageSelector: "#facebook-message",
+    reportMessageSelector: "#report-facebook-message",
+    reportContainerSelector: "#report-facebook-message-container"
+  }
+];
+
+function getSiteNotice(host) {
+  return SITE_NOTICES.find(notice => notice.matchesHost(host));
+}
+
+function showSiteNotice(notice, messageSelector, containerSelector) {
+  const learnMoreLink = `<a target=_blank href="${notice.learnMoreUrl}">privacybadger.org</a>`;
+  const message = chrome.i18n.getMessage(notice.messageKey) + " " +
+    chrome.i18n.getMessage("learn_more_link", [learnMoreLink]);
+
+  $(messageSelector).html(message).show();
+  $(containerSelector).show();
+}
+
 /**
  * Use weighted random selection to get the link
  * to display at the bottom of the popup.
@@ -147,6 +179,8 @@ function showNagMaybe() {
  * Sets up event handlers. Should be called once only!
  */
 function init() {
+  const siteNotice = getSiteNotice(POPUP_DATA.tabHost);
+
   showNagMaybe();
 
   if (POPUP_DATA.isAndroid) {
@@ -167,10 +201,8 @@ function init() {
 
   $("#error").on("click", function() {
     showOverlay("#overlay");
-    // Show YouTube message on error reporting form
-    if (POPUP_DATA.tabHost === "www.youtube.com" || POPUP_DATA.tabHost === "m.youtube.com") {
-      $('#report-youtube-message').html(chrome.i18n.getMessage("popup_info_youtube") + " " + chrome.i18n.getMessage('learn_more_link', ['<a target=_blank href="https://privacybadger.org/#Is-Privacy-Badger-breaking-YouTube">privacybadger.org</a>']));
-      $("#report-youtube-message-container").show();
+    if (siteNotice) {
+      showSiteNotice(siteNotice, siteNotice.reportMessageSelector, siteNotice.reportContainerSelector);
     }
   });
   $("#report-cancel").on("click", function() {
@@ -207,10 +239,8 @@ function init() {
     $('#expand-firstparty-popup').show();
   }
 
-  // show YouTube message if the current tab is YouTube
-  if (POPUP_DATA.enabled && (POPUP_DATA.tabHost === "www.youtube.com" || POPUP_DATA.tabHost === "m.youtube.com")) {
-    $('#youtube-message').html(chrome.i18n.getMessage("popup_info_youtube") + " " + chrome.i18n.getMessage('learn_more_link', ['<a target=_blank href="https://privacybadger.org/#Is-Privacy-Badger-breaking-YouTube">privacybadger.org</a>']));
-    $("#youtube-message-container").show();
+  if (POPUP_DATA.enabled && siteNotice) {
+    showSiteNotice(siteNotice, siteNotice.popupMessageSelector, "#site-notice-container");
   }
 
   // avoid options (Edge and Firefox) and help (Firefox) pages
